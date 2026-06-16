@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 تحدّي فنون المخاطبات - د. وسام الجابري</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --navy-deep: #0F2643;
+    --navy: #1A365D;
+    --navy-light: #2D4A6E;
+    --gold: #C9A227;
+    --gold-light: #E8C871;
+    --gold-pale: #FAF3D9;
+    --green: #2D7A4A;
+    --green-light: #5BA873;
+    --green-pale: #DDEDDF;
+    --red: #C84A38;
+    --red-deep: #8B1A1A;
+    --red-pale: #F8E5E2;
+    --blue: #1E5AA8;
+    --blue-pale: #DCE6F0;
+    --purple: #6B4E8C;
+    --orange: #E07B39;
+    --orange-pale: #F9E2D1;
+    --white: #FFFFFF;
+    --off-white: #FAFBFC;
+    --dark: #1A1A1A;
+    --gray: #555555;
+  }
+  
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-deep) 100%);
+    min-height: 100vh;
+    color: var(--dark);
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* خلفية متحركة */
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.04;
+    background-image: 
+      radial-gradient(circle at 25% 25%, var(--gold) 0%, transparent 40%),
+      radial-gradient(circle at 75% 75%, var(--gold) 0%, transparent 40%);
+    animation: bgFloat 20s ease-in-out infinite;
+  }
+  
+  @keyframes bgFloat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* الشاشات */
+  .screen {
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .screen.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ============ الشاشة 1: التسجيل ============ */
+  .welcome-screen {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    margin-top: 30px;
+    border: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .welcome-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  
+  .gov-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .gov-header h3 {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  
+  .gov-header p {
+    color: var(--gray);
+    font-size: 14px;
+  }
+  
+  .game-title {
+    text-align: center;
+    margin: 30px 0 20px;
+  }
+  
+  .game-title .icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  .game-title h1 {
+    font-size: 42px;
+    color: var(--navy);
+    font-weight: 900;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .game-title .subtitle {
+    color: var(--gold);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 600;
+  }
+  
+  .features-row {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    gap: 15px;
+  }
+  
+  .feature {
+    flex: 1;
+    text-align: center;
+    background: var(--gold-pale);
+    padding: 15px 10px;
+    border-radius: 15px;
+    border: 2px solid var(--gold);
+  }
+  
+  .feature .num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+  }
+  
+  .feature .label {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  
+  .form-group {
+    margin: 20px 0;
+  }
+  
+  .form-group label {
+    display: block;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2.5px solid var(--gold);
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    direction: rtl;
+    text-align: right;
+    background: var(--off-white);
+    transition: all 0.3s;
+  }
+  
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.2);
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 16px 50px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(201, 162, 39, 0.4);
+    margin-top: 20px;
+  }
+  
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(201, 162, 39, 0.5);
+  }
+  
+  .btn:active {
+    transform: translateY(0);
+  }
+  
+  .btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(26, 54, 93, 0.4);
+  }
+  
+  /* ============ شاشة اللعبة ============ */
+  .game-screen {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    margin-top: 20px;
+    min-height: 600px;
+  }
+  
+  .player-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .player-info .avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+  }
+  
+  .player-info .name {
+    font-weight: 700;
+  }
+  
+  .player-info .hospital {
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+  
+  .score-badge {
+    background: var(--gold);
+    color: var(--navy-deep);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 18px;
+  }
+  
+  /* شريط التقدم */
+  .progress-container {
+    margin-bottom: 25px;
+  }
+  
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+  
+  .progress-bar {
+    height: 12px;
+    background: var(--gold-pale);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  
+  /* بطاقة السؤال */
+  .question-card {
+    background: var(--gold-pale);
+    border: 3px solid var(--gold);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    position: relative;
+  }
+  
+  .question-number {
+    position: absolute;
+    top: -18px;
+    right: 20px;
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .question-category {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  
+  .question-text {
+    font-size: 22px;
+    color: var(--navy-deep);
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  
+  .question-hint {
+    font-size: 14px;
+    color: var(--gold);
+    font-style: italic;
+  }
+  
+  /* الخيارات */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .option {
+    background: var(--white);
+    border: 2.5px solid var(--gold);
+    border-radius: 15px;
+    padding: 18px 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    color: var(--navy-deep);
+    font-weight: 600;
+    text-align: right;
+    direction: rtl;
+  }
+  
+  .option:hover:not(.disabled) {
+    transform: translateX(-5px);
+    background: var(--gold-pale);
+    box-shadow: 0 5px 15px rgba(201, 162, 39, 0.3);
+  }
+  
+  .option .letter {
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  
+  .option.correct {
+    background: var(--green-pale);
+    border-color: var(--green);
+    color: var(--green);
+    animation: correctPulse 0.6s ease;
+  }
+  
+  .option.correct .letter {
+    background: var(--green);
+    color: var(--white);
+  }
+  
+  .option.wrong {
+    background: var(--red-pale);
+    border-color: var(--red);
+    color: var(--red-deep);
+    animation: wrongShake 0.5s ease;
+  }
+  
+  .option.wrong .letter {
+    background: var(--red);
+    color: var(--white);
+  }
+  
+  .option.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  @keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(45, 122, 74, 0.4); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  
+  /* رسالة النتيجة */
+  .feedback {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    animation: slideUp 0.5s ease;
+    display: none;
+  }
+  
+  .feedback.show { display: block; }
+  
+  .feedback.correct {
+    background: var(--green-pale);
+    border: 2.5px solid var(--green);
+    color: var(--green);
+  }
+  
+  .feedback.wrong {
+    background: var(--red-pale);
+    border: 2.5px solid var(--red);
+    color: var(--red-deep);
+  }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback-emoji {
+    font-size: 40px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .feedback-text {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  
+  .feedback-note {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.9;
+  }
+  
+  /* أزرار التحكم */
+  .controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  
+  /* ============ شاشة النتيجة النهائية ============ */
+  .result-screen {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 50px 40px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    margin-top: 30px;
+    text-align: center;
+    border: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .result-icon {
+    font-size: 80px;
+    margin-bottom: 15px;
+    animation: rotate 2s ease infinite;
+    display: inline-block;
+  }
+  
+  @keyframes rotate {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+  
+  .result-title {
+    font-size: 36px;
+    color: var(--navy);
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  
+  .result-player {
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+  
+  .score-circle {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 40px rgba(201, 162, 39, 0.5);
+    border: 6px solid var(--white);
+    position: relative;
+  }
+  
+  .score-circle .number {
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--navy-deep);
+    line-height: 1;
+  }
+  
+  .score-circle .label {
+    font-size: 16px;
+    color: var(--navy);
+    font-weight: 700;
+    margin-top: 5px;
+  }
+  
+  .stars-row {
+    font-size: 50px;
+    margin: 20px 0;
+    letter-spacing: 5px;
+  }
+  
+  .star {
+    display: inline-block;
+    animation: starPop 0.6s ease;
+    animation-fill-mode: both;
+  }
+  
+  @keyframes starPop {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  
+  .level-badge {
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: 900;
+    margin: 15px 0;
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  
+  .level-message {
+    background: var(--gold-pale);
+    border: 2.5px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    color: var(--navy-deep);
+    font-size: 17px;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+  
+  .breakdown {
+    background: var(--off-white);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: right;
+  }
+  
+  .breakdown h4 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 18px;
+    text-align: center;
+  }
+  
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gold-pale);
+    font-weight: 600;
+    color: var(--navy-deep);
+  }
+  
+  .breakdown-row:last-child { border-bottom: none; }
+  
+  .breakdown-row .score {
+    color: var(--gold);
+    font-weight: 900;
+  }
+  
+  /* ============ التصفيق ============ */
+  .confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  
+  .confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    animation: confettiFall 3s linear forwards;
+  }
+  
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+  
+  /* ============ Toast Notifications ============ */
+  .toast {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+    animation: toastSlide 0.5s ease;
+    border: 2px solid var(--gold);
+  }
+  
+  @keyframes toastSlide {
+    from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  
+  /* ============ زر الصوت ============ */
+  .sound-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+    transition: all 0.3s;
+  }
+  
+  .sound-toggle:hover {
+    transform: scale(1.1);
+  }
+  
+  /* ============ Responsive ============ */
+  @media (max-width: 768px) {
+    .game-title h1 { font-size: 32px; }
+    .game-title .icon { font-size: 50px; }
+    .question-text { font-size: 18px; }
+    .option { font-size: 15px; padding: 15px 20px; }
+    .features-row { flex-direction: column; }
+    .score-circle { width: 160px; height: 160px; }
+    .score-circle .number { font-size: 60px; }
+    .player-bar { font-size: 13px; }
+    .welcome-screen, .game-screen, .result-screen { padding: 25px 20px; }
+  }
+  
+  /* ============ نص ترحيب ============ */
+  .welcome-text {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: center;
+    line-height: 1.7;
+  }
+  
+  .welcome-text .quote {
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 15px;
+  }
+  
+  /* قسم الفقرة المعيبة */
+  .defective-text {
+    background: var(--red-pale);
+    border: 2.5px dashed var(--red);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    color: var(--navy-deep);
+    font-size: 17px;
+    line-height: 1.9;
+    font-weight: 600;
+  }
+  
+  .defective-label {
+    color: var(--red-deep);
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  /* الأقسام (المراحل) */
+  .stage-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    border: 3px solid var(--gold);
+  }
+  
+  .stage-header .stage-num {
+    color: var(--gold-light);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .stage-header h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  
+  .stage-header p {
+    color: var(--gold-pale);
+    font-size: 15px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  
+  <button class="sound-toggle" onclick="toggleSound()" id="soundBtn">🔊</button>
+  
+  <div class="container">
+    
+    <!-- ============ شاشة 1: التسجيل ============ -->
+    <div class="screen active" id="welcomeScreen">
+      <div class="welcome-screen">
+        <div class="gov-header">
+          <h3>جمهورية العراق</h3>
+          <p>المستشفى البيطري العام · كربلاء المقدسة</p>
+        </div>
+        
+        <div class="game-title">
+          <span class="icon">🎮</span>
+          <h1>تحدّي فنون المخاطبات</h1>
+          <p class="subtitle">Official Correspondence Challenge</p>
+        </div>
+        
+        <div class="features-row">
+          <div class="feature">
+            <div class="num">20</div>
+            <div class="label">سؤالاً</div>
+          </div>
+          <div class="feature">
+            <div class="num">100</div>
+            <div class="label">درجة</div>
+          </div>
+          <div class="feature">
+            <div class="num">5</div>
+            <div class="label">محاور</div>
+          </div>
+        </div>
+        
+        <div class="welcome-text">
+          <div style="font-size: 18px; margin-bottom: 8px; font-weight: 700;">👋 أهلاً بك في التحدّي!</div>
+          <div class="quote">"كلّ خطأ تكتشفه اليوم هو حصن يقيك من خطأ غداً"</div>
+        </div>
+        
+        <div class="form-group">
+          <label>👤 الاسم الثلاثي:</label>
+          <input type="text" id="playerName" placeholder="مثال: د. وسام الجابري" autocomplete="off">
+        </div>
+        
+        <div class="form-group">
+          <label>🏥 اسم المستوصف / القسم:</label>
+          <input type="text" id="hospitalName" placeholder="مثال: المستشفى البيطري العام / كربلاء" autocomplete="off" value="المستشفى البيطري العام / كربلاء">
+        </div>
+        
+        <button class="btn btn-block" onclick="startGame()">
+          🚀 ابدأ التحدّي
+        </button>
+        
+        <div style="text-align: center; margin-top: 25px; color: var(--gray); font-size: 13px; font-style: italic;">
+          إعداد: د. وسام الجابري · مدير المستشفى البيطري العام
+        </div>
+      </div>
+    </div>
+    
+    <!-- ============ شاشة 2: اللعبة ============ -->
+    <div class="screen" id="gameScreen">
+      <div class="game-screen">
+        <div class="player-bar">
+          <div class="player-info">
+            <div class="avatar" id="playerAvatar">و</div>
+            <div>
+              <div class="name" id="displayName">د. وسام الجابري</div>
+              <div class="hospital" id="displayHospital">المستشفى البيطري</div>
+            </div>
+          </div>
+          <div class="score-badge">
+            🏆 <span id="currentScore">0</span> / 100
+          </div>
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-info">
+            <span id="progressText">السؤال 1 من 20</span>
+            <span id="stageText">المرحلة 1</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        
+        <div id="questionContainer"></div>
+        
+        <div class="feedback" id="feedback">
+          <span class="feedback-emoji" id="feedbackEmoji"></span>
+          <div class="feedback-text" id="feedbackText"></div>
+          <div class="feedback-note" id="feedbackNote"></div>
+        </div>
+        
+        <div class="controls">
+          <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+            السؤال التالي ←
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ============ شاشة 3: النتيجة ============ -->
+    <div class="screen" id="resultScreen">
+      <div class="result-screen">
+        <span class="result-icon" id="resultIcon">🏆</span>
+        <h1 class="result-title" id="resultTitle">أحسنت!</h1>
+        <p class="result-player" id="resultPlayer">د. وسام الجابري</p>
+        
+        <div class="score-circle">
+          <div class="number" id="finalScore">0</div>
+          <div class="label">من 100</div>
+        </div>
+        
+        <div class="stars-row" id="starsRow"></div>
+        
+        <div class="level-badge" id="levelBadge">بطل المخاطبات</div>
+        
+        <div class="level-message" id="levelMessage">
+          أداء ممتاز! ستكون قدوة لزملائك.
+        </div>
+        
+        <div class="breakdown">
+          <h4>📊 تفصيل النتائج</h4>
+          <div id="breakdownContent"></div>
+        </div>
+        
+        <button class="btn" onclick="shareResult()">
+          📤 شارك نتيجتك
+        </button>
+        
+        <button class="btn btn-secondary" onclick="restart()">
+          🔄 العب من جديد
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="confetti-container" id="confettiContainer"></div>
+  
+<script>
+// ============ بيانات اللعبة ============
+const QUESTIONS = [
+  // ============ المرحلة 1: الأخطاء اللغوية الشائعة (6 أسئلة) ============
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "اختر الصياغة الصحيحة:",
+    hint: "انتبه لمدّ الهمزة",
+    options: [
+      "بناءاً على توجيهاتكم",
+      "بناءً على توجيهاتكم",
+      "بناءَ على توجيهاتكم"
+    ],
+    correct: 1,
+    note: "💡 (بناءً) من دون ألف بعد الهمزة — هذا أشهر خطأ في المخاطبات!"
+  },
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "أيّ الصياغات الصحيحة لغوياً؟",
+    hint: "كلمة (تم) محذورة في الكتابة الرسمية",
+    options: [
+      "تم إنجاز الأعمال المطلوبة",
+      "تمّت كافة الأعمال",
+      "أُنجزت الأعمال المطلوبة"
+    ],
+    correct: 2,
+    note: "💡 استخدم الفعل المبني للمجهول (أُنجز) بدلاً من إقحام (تم)"
+  },
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "أيّ الصياغات صحيحة؟",
+    hint: "موضع كلمة (كافة) في الجملة",
+    options: [
+      "حضر كافة الموظفين",
+      "حضر الموظفون كافةً",
+      "حضر كل الموظفين كافة"
+    ],
+    correct: 1,
+    note: "💡 (كافة) تأتي بعد المعدود لا قبله — والصواب (الموظفون كافةً)"
+  },
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "الجملة السليمة نحوياً:",
+    hint: "حروف الجر مع الأفعال",
+    options: [
+      "نؤكد على ضرورة الالتزام",
+      "نؤكد ضرورة الالتزام",
+      "نؤكد بضرورة الالتزام"
+    ],
+    correct: 1,
+    note: "💡 الفعل (أكّد) يتعدّى بنفسه دون حرف جر — (نؤكد ضرورة) الصواب"
+  },
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "أيّ صياغة صحيحة لنفي المستقبل؟",
+    hint: "لا تجتمع (سوف) و (لن) معاً",
+    options: [
+      "سوف لن نتأخر في الرد",
+      "لن نتأخر في الرد",
+      "سوف ما نتأخر في الرد"
+    ],
+    correct: 1,
+    note: "💡 (سوف) للإثبات، و(لن) للنفي — لا تجتمعان أبداً"
+  },
+  {
+    stage: 1,
+    stageName: "صيد الأخطاء اللغوية",
+    category: "🔍 الأخطاء الشائعة",
+    text: "أيّ الصياغات صحيحة نحوياً؟",
+    hint: "ترتيب (غير) مع المعرّف",
+    options: [
+      "المستجدات الغير معروفة",
+      "الغير معروفة من المستجدات",
+      "المستجدات غير المعروفة"
+    ],
+    correct: 2,
+    note: "💡 (غير) لا تدخل عليها (ال) — والصواب (غير المعروفة)"
+  },
+  
+  // ============ المرحلة 2: الترويسة والبنية الرسمية (3 أسئلة) ============
+  {
+    stage: 2,
+    stageName: "الترويسة الرسمية",
+    category: "📋 البنية الرسمية",
+    text: "ما العنصر الإلزامي في ترويسة الكتاب الرسمي؟",
+    hint: "ما يُميّز الوثيقة الرسمية من الشخصية",
+    options: [
+      "توقيع المرسِل فقط",
+      "الجمهورية + الوزارة + الدائرة + رقم الصادر + التاريخ",
+      "العنوان والموضوع فقط"
+    ],
+    correct: 1,
+    note: "💡 الترويسة الكاملة تشمل: الجمهورية → الوزارة → الدائرة → العدد → التاريخ"
+  },
+  {
+    stage: 2,
+    stageName: "الترويسة الرسمية",
+    category: "📋 البنية الرسمية",
+    text: "الصياغة الصحيحة لمخاطبة جهة:",
+    hint: "كلمة الاحترام بعد اسم الجهة",
+    options: [
+      "إلى / وزارة الزراعة",
+      "إلى / وزارة الزراعة المحترمة",
+      "للوزارة المحترمة الزراعة"
+    ],
+    correct: 1,
+    note: "💡 كلمة (المحترمة/المحترم) إلزامية بعد اسم الجهة في المخاطبات الرسمية"
+  },
+  {
+    stage: 2,
+    stageName: "الترويسة الرسمية",
+    category: "📋 البنية الرسمية",
+    text: "صيغة كتابة الموضوع في الكتاب الرسمي:",
+    hint: "الموضوع المختصر يسبق محتوى الكتاب",
+    options: [
+      "موضوع رسمي مهم",
+      "م/ طلب موافقة على إقامة دورة تدريبية",
+      "بخصوص الدورة"
+    ],
+    correct: 1,
+    note: "💡 (م/) رمز رسمي معتمد، يتبعها الموضوع المختصر بدقّة"
+  },
+  
+  // ============ المرحلة 3: اتجاه المخاطبة (4 أسئلة) ============
+  {
+    stage: 3,
+    stageName: "اتجاه المخاطبة",
+    category: "🧭 الاتجاهات الإدارية",
+    text: "تعميم من المدير العام للموظفين جميعاً بشأن الإجازات — اتجاهه:",
+    hint: "من الأعلى إلى الأسفل",
+    options: [
+      "مخاطبة هابطة (Downward)",
+      "مخاطبة صاعدة (Upward)",
+      "مخاطبة أفقية (Horizontal)"
+    ],
+    correct: 0,
+    note: "💡 من الإدارة العليا للموظفين = هابطة (Downward) ⬇"
+  },
+  {
+    stage: 3,
+    stageName: "اتجاه المخاطبة",
+    category: "🧭 الاتجاهات الإدارية",
+    text: "مطالعة من رئيس قسم المختبر للمدير لطلب شراء أجهزة — اتجاهها:",
+    hint: "من الأسفل إلى الأعلى",
+    options: [
+      "مخاطبة هابطة",
+      "مخاطبة صاعدة (Upward)",
+      "مخاطبة أفقية"
+    ],
+    correct: 1,
+    note: "💡 من المرؤوس للرئيس = صاعدة (Upward) ⬆"
+  },
+  {
+    stage: 3,
+    stageName: "اتجاه المخاطبة",
+    category: "🧭 الاتجاهات الإدارية",
+    text: "تنسيق بين قسم الإعلام وقسم الرقابة الصحية — اتجاهه:",
+    hint: "نفس المستوى الإداري",
+    options: [
+      "مخاطبة هابطة",
+      "مخاطبة صاعدة",
+      "مخاطبة أفقية (Horizontal)"
+    ],
+    correct: 2,
+    note: "💡 بين أقسام بنفس المستوى = أفقية (Horizontal) ⬄"
+  },
+  {
+    stage: 3,
+    stageName: "اتجاه المخاطبة",
+    category: "🧭 الاتجاهات الإدارية",
+    text: "تقرير من فني المختبر لرئيس القسم بنتائج الأسبوع — اتجاهه:",
+    hint: "من الأسفل للأعلى",
+    options: [
+      "صاعدة (Upward)",
+      "هابطة (Downward)",
+      "أفقية (Horizontal)"
+    ],
+    correct: 0,
+    note: "💡 من فني إلى رئيس قسم = صاعدة ⬆"
+  },
+  
+  // ============ المرحلة 4: أنواع المخاطبات (3 أسئلة) ============
+  {
+    stage: 4,
+    stageName: "أنواع المخاطبات",
+    category: "🏷️ التصنيف",
+    text: "إعلان موعد إجازة العيد لجميع الموظفين — يندرج تحت:",
+    hint: "وثيقة موجّهة للجميع",
+    options: [
+      "📋 مذكرة داخلية",
+      "📢 تعميم",
+      "📜 محضر"
+    ],
+    correct: 1,
+    note: "💡 الوثيقة الموجّهة للجميع = تعميم (Circular)"
+  },
+  {
+    stage: 4,
+    stageName: "أنواع المخاطبات",
+    category: "🏷️ التصنيف",
+    text: "اتفاق بين المستشفى ومنظمة FAO على مشروع مشترك — يندرج تحت:",
+    hint: "اتفاق رسمي بين جهتين",
+    options: [
+      "🤝 مذكرة تفاهم (MoU)",
+      "📜 محضر اجتماع",
+      "📊 تقرير إداري"
+    ],
+    correct: 0,
+    note: "💡 الاتفاق بين جهتين على مشروع = مذكرة تفاهم (MoU)"
+  },
+  {
+    stage: 4,
+    stageName: "أنواع المخاطبات",
+    category: "🏷️ التصنيف",
+    text: "وثيقة قانونية تُدوّن نقاشات اجتماع مجلس الإدارة — تُسمّى:",
+    hint: "توثيق وقائع الاجتماع",
+    options: [
+      "📊 تقرير",
+      "📋 مذكرة",
+      "📜 محضر"
+    ],
+    correct: 2,
+    note: "💡 توثيق الاجتماعات والوقائع = محضر (Minutes)"
+  },
+  
+  // ============ المرحلة 5: دقائق اللغة (4 أسئلة) ============
+  {
+    stage: 5,
+    stageName: "دقائق اللغة الإدارية",
+    category: "🎯 الدقة اللغوية",
+    text: "أيّ كلمة كُتبت إملائياً بشكل صحيح؟",
+    hint: "تكرار المتقدّمين عند الدعاء أو الرجاء",
+    options: [
+      "انشاء الله نلتقي قريباً",
+      "إنشاء الله نلتقي قريباً",
+      "إن شاء الله نلتقي قريباً"
+    ],
+    correct: 2,
+    note: "💡 (إن شاء الله) ثلاث كلمات منفصلة — أمّا (إنشاء) فمصدر الفعل (أنشأ)"
+  },
+  {
+    stage: 5,
+    stageName: "دقائق اللغة الإدارية",
+    category: "🎯 الدقة اللغوية",
+    text: "الكتابة الإملائية الصحيحة:",
+    hint: "كرسي الهمزة",
+    options: [
+      "هذه مسئولية كبيرة",
+      "هذه مسؤولية كبيرة",
+      "هذه مسوولية كبيرة"
+    ],
+    correct: 1,
+    note: "💡 (مسؤولية) — الهمزة على الواو لأنّ ما قبلها مضموم"
+  },
+  {
+    stage: 5,
+    stageName: "دقائق اللغة الإدارية",
+    category: "🎯 الدقة اللغوية",
+    text: "الجمع الصحيح لكلمة (مدير):",
+    hint: "خطأ شائع جداً!",
+    options: [
+      "المدراء اجتمعوا",
+      "المديرون اجتمعوا",
+      "المداراء اجتمعوا"
+    ],
+    correct: 1,
+    note: "💡 (مدير) جمعها (مديرون / مديرين) — أمّا (مدراء) فلحن شائع خاطئ!"
+  },
+  {
+    stage: 5,
+    stageName: "دقائق اللغة الإدارية",
+    category: "🎯 الدقة اللغوية",
+    text: "الصياغة الرسمية الصحيحة لشكر جهة:",
+    hint: "تعدية الفعل (أشكر)",
+    options: [
+      "أشكركم على تعاونكم",
+      "أشكر لكم تعاونكم",
+      "نشكركم في تعاونكم"
+    ],
+    correct: 1,
+    note: "💡 الفعل (أشكر) يتعدّى باللام — (أشكر لكم تعاونكم) الصواب"
+  }
+];
+
+// ============ ردود الفعل ============
+const CORRECT_RESPONSES = [
+  { emoji: "🎉", text: "ممتاز! إجابة صحيحة!" },
+  { emoji: "🌟", text: "أحسنت! أنت تتألّق!" },
+  { emoji: "👏", text: "رائع! استمر بهذا التميّز!" },
+  { emoji: "💯", text: "إجابة عبقرية!" },
+  { emoji: "🏆", text: "بطل! دقتك مذهلة!" },
+  { emoji: "⭐", text: "ممتاز جداً! متابعة موفقة!" },
+  { emoji: "🎯", text: "في الصميم! أحسنت!" },
+];
+
+const WRONG_RESPONSES = [
+  { emoji: "🙈", text: "أوه لا! حاول مرة أخرى!", note: "لا بأس، الأخطاء طريق التعلّم!" },
+  { emoji: "😅", text: "قريب جداً... لكن ليس بعد!", note: "تذكّر القاعدة وحاول التركيز" },
+  { emoji: "🤔", text: "هممم... هذه ليست الإجابة!", note: "خذ نفساً عميقاً واقرأ السؤال مرة أخرى" },
+  { emoji: "😬", text: "أوبس! إجابة خاطئة!", note: "كل خطأ هو خطوة نحو الإتقان" },
+  { emoji: "🤷", text: "ليست هذه!", note: "اقرأ التلميح بدقة قبل الإجابة" },
+  { emoji: "😄", text: "تعثّرت قليلاً!", note: "حتى الخبراء يتعثّرون أحياناً" },
+  { emoji: "🎈", text: "لا تستسلم!", note: "الأخطاء أساتذة أفضل من النجاحات أحياناً" },
+];
+
+// مستويات التقييم
+const LEVELS = [
+  { min: 90, name: "🏆 بطل المخاطبات", color: "linear-gradient(135deg, #C9A227, #E8C871)", 
+    message: "أداء استثنائي! أنت قائد إعلامي ولغوي مذهل، ستكون قدوة لزملائك. دقتك في فنون المخاطبات تعكس احترافيتك العالية." },
+  { min: 75, name: "🥈 خبير محترف", color: "linear-gradient(135deg, #2D7A4A, #5BA873)", 
+    message: "أداء ممتاز جداً! تحتاج فقط لصقل بسيط في النقاط الدقيقة. أنت على الطريق الصحيح لتصبح خبيراً متمكناً." },
+  { min: 60, name: "🥉 كاتب جيد", color: "linear-gradient(135deg, #1E5AA8, #4A7EB8)", 
+    message: "مستواك جيد! تحتاج لمراجعة بعض القواعد الأساسية. حضور الجلسة المباشرة سيساعدك على تطوير نفسك." },
+  { min: 45, name: "📚 متدرّب مجتهد", color: "linear-gradient(135deg, #E07B39, #F19A5F)", 
+    message: "بدايتك واعدة! احرص على حضور جلسات المراجعة لتطوير نفسك. كل خطوة تخطوها هي تقدّم." },
+  { min: 0, name: "🔄 يحتاج تدريباً", color: "linear-gradient(135deg, #C84A38, #E07060)", 
+    message: "لا تقلق إطلاقاً! الجميع يبدأ من هنا. اقرأ حقيبة المدرّب مرة أخرى وأعد المحاولة — التقدّم مضمون!" }
+];
+
+// ============ المتغيرات ============
+let currentQuestion = 0;
+let score = 0;
+let stageScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+let playerName = "";
+let hospitalName = "";
+let soundEnabled = true;
+let answered = false;
+
+// ============ Web Audio API للأصوات ============
+let audioCtx;
+function getAudioCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', volume = 0.2) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  } catch(e) { console.warn("Audio error:", e); }
+}
+
+function playCorrectSound() {
+  // نغمة تصاعدية فرحة (دو-مي-صول-دو)
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((note, i) => {
+    setTimeout(() => playTone(note, 0.15, 'sine', 0.15), i * 100);
+  });
+}
+
+function playWrongSound() {
+  // نغمة تنازلية مضحكة
+  playTone(400, 0.15, 'square', 0.12);
+  setTimeout(() => playTone(300, 0.15, 'square', 0.12), 150);
+  setTimeout(() => playTone(200, 0.25, 'square', 0.12), 300);
+}
+
+function playClickSound() {
+  playTone(800, 0.05, 'sine', 0.08);
+}
+
+function playApplause() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    // محاكاة تصفيق بضوضاء بيضاء
+    const duration = 3;
+    const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * duration, ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < output.length; i++) {
+      const t = i / ctx.sampleRate;
+      // نمط متموج لمحاكاة التصفيق
+      const wave = Math.sin(t * 30) * Math.sin(t * 80);
+      output[i] = (Math.random() * 2 - 1) * Math.abs(wave) * 0.3;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + duration);
+    noise.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start();
+    
+    // إضافة نغمة احتفالية فوق التصفيق
+    const fanfare = [523, 659, 784, 659, 784, 1047, 1047];
+    fanfare.forEach((note, i) => {
+      setTimeout(() => playTone(note, 0.2, 'triangle', 0.2), 300 + i * 200);
+    });
+  } catch(e) { console.warn(e); }
+}
+
+function playFinalSound(score) {
+  if (score >= 75) {
+    playApplause();
+  } else if (score >= 45) {
+    // نغمة تشجيعية
+    const notes = [523, 587, 659, 698];
+    notes.forEach((n, i) => setTimeout(() => playTone(n, 0.3, 'sine', 0.2), i * 200));
+  } else {
+    // نغمة بسيطة
+    playTone(440, 0.5, 'sine', 0.15);
+  }
+}
+
+// ============ التحكم بالصوت ============
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) playClickSound();
+}
+
+// ============ بدء اللعبة ============
+function startGame() {
+  const name = document.getElementById('playerName').value.trim();
+  const hospital = document.getElementById('hospitalName').value.trim();
+  
+  if (!name) {
+    showToast("⚠️ يرجى إدخال اسمك أولاً!");
+    document.getElementById('playerName').focus();
+    return;
+  }
+  
+  if (!hospital) {
+    showToast("⚠️ يرجى إدخال اسم المستوصف!");
+    document.getElementById('hospitalName').focus();
+    return;
+  }
+  
+  playerName = name;
+  hospitalName = hospital;
+  
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('displayHospital').textContent = hospital;
+  document.getElementById('playerAvatar').textContent = name.charAt(0);
+  
+  playClickSound();
+  
+  document.getElementById('welcomeScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  
+  loadQuestion();
+}
+
+// ============ تحميل السؤال ============
+function loadQuestion() {
+  if (currentQuestion >= QUESTIONS.length) {
+    showResult();
+    return;
+  }
+  
+  const q = QUESTIONS[currentQuestion];
+  answered = false;
+  
+  // تحديث شريط التقدم
+  const progress = ((currentQuestion + 1) / QUESTIONS.length) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progressText').textContent = `السؤال ${currentQuestion + 1} من ${QUESTIONS.length}`;
+  document.getElementById('stageText').textContent = `المرحلة ${q.stage}: ${q.stageName}`;
+  
+  // بناء السؤال
+  const labels = ['أ', 'ب', 'ج'];
+  let html = `
+    <div class="question-card">
+      <div class="question-number">السؤال ${currentQuestion + 1}</div>
+      <div class="question-category">${q.category}</div>
+      <div class="question-text">${q.text}</div>
+      ${q.hint ? `<div class="question-hint">💡 ${q.hint}</div>` : ''}
+    </div>
+    <div class="options" id="optionsContainer">
+      ${q.options.map((opt, i) => `
+        <div class="option" onclick="selectOption(${i})" id="opt${i}">
+          <div class="letter">${labels[i]}</div>
+          <div>${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  
+  document.getElementById('questionContainer').innerHTML = html;
+  document.getElementById('feedback').classList.remove('show');
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+// ============ اختيار الإجابة ============
+function selectOption(index) {
+  if (answered) return;
+  answered = true;
+  
+  const q = QUESTIONS[currentQuestion];
+  const isCorrect = (index === q.correct);
+  
+  // تعطيل جميع الخيارات
+  document.querySelectorAll('.option').forEach(opt => opt.classList.add('disabled'));
+  
+  // تلوين الإجابة
+  document.getElementById(`opt${index}`).classList.add(isCorrect ? 'correct' : 'wrong');
+  
+  // إظهار الإجابة الصحيحة دائماً إذا كانت الإجابة المختارة خاطئة
+  if (!isCorrect) {
+    document.getElementById(`opt${q.correct}`).classList.add('correct');
+  }
+  
+  // عرض ردّ الفعل
+  const feedback = document.getElementById('feedback');
+  const feedbackEmoji = document.getElementById('feedbackEmoji');
+  const feedbackText = document.getElementById('feedbackText');
+  const feedbackNote = document.getElementById('feedbackNote');
+  
+  if (isCorrect) {
+    score += 5;
+    stageScores[q.stage] = (stageScores[q.stage] || 0) + 5;
+    const response = CORRECT_RESPONSES[Math.floor(Math.random() * CORRECT_RESPONSES.length)];
+    feedbackEmoji.textContent = response.emoji;
+    feedbackText.textContent = response.text;
+    feedbackNote.textContent = q.note || "";
+    feedback.className = "feedback show correct";
+    playCorrectSound();
+    miniConfetti();
+  } else {
+    const response = WRONG_RESPONSES[Math.floor(Math.random() * WRONG_RESPONSES.length)];
+    feedbackEmoji.textContent = response.emoji;
+    feedbackText.textContent = response.text;
+    feedbackNote.textContent = `${response.note} ${q.note ? '— ' + q.note : ''}`;
+    feedback.className = "feedback show wrong";
+    playWrongSound();
+  }
+  
+  // تحديث النقاط
+  document.getElementById('currentScore').textContent = score;
+  
+  // عرض زر التالي
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  
+  // تمرير سلس للأسفل
+  setTimeout(() => {
+    feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+// ============ السؤال التالي ============
+function nextQuestion() {
+  playClickSound();
+  currentQuestion++;
+  
+  if (currentQuestion >= QUESTIONS.length) {
+    showResult();
+  } else {
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ============ النتيجة النهائية ============
+function showResult() {
+  document.getElementById('gameScreen').classList.remove('active');
+  document.getElementById('resultScreen').classList.add('active');
+  
+  // حساب الدرجة من 100
+  const finalScore = score;
+  
+  document.getElementById('finalScore').textContent = finalScore;
+  document.getElementById('resultPlayer').textContent = `${playerName} · ${hospitalName}`;
+  
+  // النجوم
+  const numStars = Math.min(5, Math.ceil(finalScore / 20));
+  let starsHtml = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < numStars) {
+      starsHtml += `<span class="star" style="animation-delay: ${i * 0.2}s">⭐</span>`;
+    } else {
+      starsHtml += `<span class="star" style="animation-delay: ${i * 0.2}s; opacity: 0.2">☆</span>`;
+    }
+  }
+  document.getElementById('starsRow').innerHTML = starsHtml;
+  
+  // المستوى
+  const level = LEVELS.find(l => finalScore >= l.min);
+  const levelBadge = document.getElementById('levelBadge');
+  levelBadge.textContent = level.name;
+  levelBadge.style.background = level.color;
+  document.getElementById('levelMessage').textContent = level.message;
+  
+  // الأيقونة والعنوان
+  const resultIcon = document.getElementById('resultIcon');
+  const resultTitle = document.getElementById('resultTitle');
+  
+  if (finalScore >= 90) {
+    resultIcon.textContent = '🏆';
+    resultTitle.textContent = 'أحسنت يا بطل!';
+  } else if (finalScore >= 75) {
+    resultIcon.textContent = '🌟';
+    resultTitle.textContent = 'أداء ممتاز!';
+  } else if (finalScore >= 60) {
+    resultIcon.textContent = '🎯';
+    resultTitle.textContent = 'جيد جداً!';
+  } else if (finalScore >= 45) {
+    resultIcon.textContent = '💪';
+    resultTitle.textContent = 'مجهود جيد!';
+  } else {
+    resultIcon.textContent = '📚';
+    resultTitle.textContent = 'استمر بالتعلّم!';
+  }
+  
+  // تفصيل المراحل
+  const stageNames = {
+    1: "🔍 صيد الأخطاء اللغوية",
+    2: "📋 الترويسة الرسمية",
+    3: "🧭 اتجاه المخاطبة",
+    4: "🏷️ أنواع المخاطبات",
+    5: "🎯 دقائق اللغة"
+  };
+  
+  const stageMax = {
+    1: 6 * 5,
+    2: 3 * 5,
+    3: 4 * 5,
+    4: 3 * 5,
+    5: 4 * 5
+  };
+  
+  let breakdownHtml = '';
+  for (let i = 1; i <= 5; i++) {
+    breakdownHtml += `
+      <div class="breakdown-row">
+        <span>${stageNames[i]}</span>
+        <span class="score">${stageScores[i] || 0} / ${stageMax[i]}</span>
+      </div>
+    `;
+  }
+  document.getElementById('breakdownContent').innerHTML = breakdownHtml;
+  
+  // الأصوات والتأثيرات
+  playFinalSound(finalScore);
+  
+  if (finalScore >= 75) {
+    fireConfetti();
+  }
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ التصفيق (Confetti) ============
+function fireConfetti() {
+  const colors = ['#C9A227', '#E8C871', '#1A365D', '#2D7A4A', '#1E5AA8', '#C84A38'];
+  const container = document.getElementById('confettiContainer');
+  container.innerHTML = '';
+  
+  for (let i = 0; i < 80; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random() * 100 + '%';
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.animationDelay = Math.random() * 2 + 's';
+    conf.style.animationDuration = (2 + Math.random() * 2) + 's';
+    conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+    if (Math.random() > 0.5) {
+      conf.style.borderRadius = '50%';
+    }
+    container.appendChild(conf);
+  }
+  
+  setTimeout(() => { container.innerHTML = ''; }, 5000);
+}
+
+function miniConfetti() {
+  const colors = ['#C9A227', '#E8C871', '#2D7A4A'];
+  const container = document.getElementById('confettiContainer');
+  
+  for (let i = 0; i < 20; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = (40 + Math.random() * 20) + '%';
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.animationDuration = '2s';
+    container.appendChild(conf);
+    setTimeout(() => conf.remove(), 2000);
+  }
+}
+
+// ============ Toast ============
+function showToast(message) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => toast.remove(), 500);
+  }, 3000);
+}
+
+// ============ المشاركة ============
+function shareResult() {
+  const finalScore = score;
+  const level = LEVELS.find(l => finalScore >= l.min);
+  const text = `🎮 أتممت تحدّي فنون المخاطبات!\n\n👤 ${playerName}\n🏥 ${hospitalName}\n\n🏆 درجتي: ${finalScore} / 100\n📊 المستوى: ${level.name}\n\n📚 ضمن دورة "فنون المخاطبات الرسمية"\nإعداد: د. وسام الجابري — المستشفى البيطري العام / كربلاء`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'تحدّي فنون المخاطبات',
+      text: text
+    }).catch(() => copyToClipboard(text));
+  } else {
+    copyToClipboard(text);
+  }
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('✓ تم نسخ النتيجة! يمكنك لصقها في الكروب');
+    });
+  } else {
+    // طريقة بديلة
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✓ تم نسخ النتيجة!');
+  }
+}
+
+// ============ إعادة اللعب ============
+function restart() {
+  currentQuestion = 0;
+  score = 0;
+  stageScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  
+  document.getElementById('resultScreen').classList.remove('active');
+  document.getElementById('welcomeScreen').classList.add('active');
+  document.getElementById('currentScore').textContent = '0';
+  document.getElementById('confettiContainer').innerHTML = '';
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  playClickSound();
+}
+
+// ============ Enter للبدء ============
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('playerName').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') document.getElementById('hospitalName').focus();
+  });
+  document.getElementById('hospitalName').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') startGame();
+  });
+});
+</script>
+</body>
+</html>
